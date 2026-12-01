@@ -240,7 +240,7 @@ test("Delete user by id", async () => {
             }
         });
 
-        assert.equal(http_response.status, 200);
+        assert.equal(http_response.status, 204);
 
         const response = await pool.query("SELECT id FROM users WHERE id=$1;", [user_created.id]);
         assert.equal(response.rowCount, 0);

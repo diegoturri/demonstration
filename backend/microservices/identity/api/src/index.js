@@ -93,7 +93,23 @@ app.patch("/users", async (req, res) => {
     }
 });
 
-//DELETE
+app.delete("/users/:id", async (req, res) => {
+    const id = Number(req.params.id);
+    if (!isValidId(id)){
+        return res.status(400).json({error: "id is not valid"});
+    }
+
+    try{
+        const response = await pool.query("DELETE FROM users WHERE id=$1;", [id]);
+        if (response.rowCount === 0){
+            return res.status(404).json({error: "User not found"});
+        }
+        return res.status(204).send();
+    }catch(e){
+        console.error(e);
+        return res.status(500).json({error: "User couldn't be deleted"});
+    }
+});
 
 app.listen(port, () => {
     console.log("Server is running on port: " + port);
