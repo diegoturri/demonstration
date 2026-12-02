@@ -1,17 +1,10 @@
 const express = require('express');
 const app = express();
 const port = 8090;
-const { Pool } = require('pg');
 const { isValidEmail } = require('./validation/email');
 const { isValidUsername } = require("./validation/username");
 const { isValidId } = require("./validation/id");
-const pool = new Pool({
-    host: "db",
-    user: process.env.DB_USER,
-    password: process.env.DB_PASSWORD,
-    database: process.env.DB_NAME,
-    port: 5432 
-});
+const { pool } = require('./services/db.js');
 
 app.use(express.json());
 
