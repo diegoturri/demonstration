@@ -26,13 +26,22 @@ app.get("/users/:id", async (req, res) => {
         return res.status(400).json({error: "The given id is not valid"});
     }
 
+    const cacheKey = "user:"+id;
+
     try{
+        const cached = await redis.get(cacheKey);
+        if(cached){
+            console.log("Cache hit for get user/:id");
+            return res.status(200).json(JSON.parse(cached));
+        }
+
         const result = await pool.query("SELECT id, username, email FROM users WHERE id=$1;", [id]);
 
         if (result.rowCount === 0){
             return res.status(404).json({error: "User not found"});
         }
 
+        await redis.set(cacheKey, JSON.stringify(result.rows[0]), {EX: 60});
         return res.status(200).json(result.rows[0]);
     }catch(e){
         console.error(e);
@@ -66,6 +75,8 @@ app.patch("/users", async (req, res) => {
     if (username === undefined && email === undefined){
         return res.status(400).json({error: "No fields to update"});
     }
+
+    const cacheKey = "user:"+id;
     
     try{
         const result = await pool.query("UPDATE users SET username=COALESCE($1, username), email=COALESCE($2, email) WHERE id=$3 RETURNING username, email;", [username, email, id]);
@@ -74,6 +85,7 @@ app.patch("/users", async (req, res) => {
             return res.status(404).json({error: "User not found"});
         }
 
+        await redis.del(cacheKey);
         return res.status(200).json(result.rows[0]);
     }catch(e){
         if (e.code === "23505") {
@@ -93,11 +105,14 @@ app.delete("/users/:id", async (req, res) => {
         return res.status(400).json({error: "id is not valid"});
     }
 
+    const cacheKey = "user:"+id;
+
     try{
         const response = await pool.query("DELETE FROM users WHERE id=$1;", [id]);
         if (response.rowCount === 0){
             return res.status(404).json({error: "User not found"});
         }
+        await redis.del(cacheKey);
         return res.status(204).send();
     }catch(e){
         console.error(e);
@@ -106,7 +121,7 @@ app.delete("/users/:id", async (req, res) => {
 });
 
 
-await redis.connect(),
+await redis.connect();
 app.listen(port, () => {
     console.log("Server is running on port: " + port);
 });
