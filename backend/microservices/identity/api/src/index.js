@@ -1,10 +1,11 @@
-const express = require('express');
+import express from 'express';
 const app = express();
 const port = 8090;
-const { isValidEmail } = require('./validation/email');
-const { isValidUsername } = require("./validation/username");
-const { isValidId } = require("./validation/id");
-const { pool } = require('./services/db.js');
+import { isValidEmail } from './validation/email';
+import { isValidUsername } from "./validation/username";
+import { isValidId } from "./validation/id";
+import { pool } from './services/db.js';
+import { redis } from './services/redis.js';
 
 app.use(express.json());
 

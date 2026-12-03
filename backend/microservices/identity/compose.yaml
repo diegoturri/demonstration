@@ -7,6 +7,9 @@ services:
       - DB_NAME=${DB_NAME}
       - DB_USER=${DB_USER}
       - DB_PASSWORD=${DB_PASSWORD}
+
+  redis:
+    image: redis:8
   
   db:
     image: postgres:19

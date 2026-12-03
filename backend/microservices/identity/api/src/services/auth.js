@@ -1,5 +1,5 @@
-const jwt = require('jsonwebtoken');
-const { pool } = require('./db');
+import jwt from 'jsonwebtoken';
+import { pool } from './db';
 
 async function authenticateUser(email, password){
     const response = await pool.query("SELECT id, password_hash FROM users WHERE email=$1;", [email]);

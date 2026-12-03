@@ -1,15 +1,7 @@
-const test = require("node:test");
-const assert = require("node:assert/strict");
-const { randomUUID } = require("node:crypto");
-const { Pool } = require("pg");
-const { json } = require("node:stream/consumers");
-const pool = new Pool ({
-    host: "db",
-    user: process.env.DB_USER,
-    database: process.env.DB_NAME,
-    password: process.env.DB_PASSWORD,
-    port: 5432
-});
+import test from "node:test";
+import assert from "node:assert/strict";
+import { randomUUID } from "node:crypto";
+import {pool} from "../src/services/db";
 
 test("Create a valid user", async () => {
     const username = `test_${randomUUID().slice(0, 8)}`;
