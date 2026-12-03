@@ -1,7 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { randomUUID } from "node:crypto";
-import {pool} from "../src/services/db";
+import {pool} from "../src/services/db.js";
 
 test("Create a valid user", async () => {
     const username = `test_${randomUUID().slice(0, 8)}`;

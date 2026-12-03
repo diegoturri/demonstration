@@ -1,4 +1,4 @@
-function isValidId(id){
+export function isValidId(id){
     const MIN_USER_ID = 0;
     const MAX_USER_ID = (2**31)-1;
 
@@ -7,5 +7,3 @@ function isValidId(id){
     }
     return true;
 }
-
-module.exports = { isValidId };

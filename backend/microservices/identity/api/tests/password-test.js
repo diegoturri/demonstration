@@ -1,9 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-
-const { isValidPassword } = require(
-    "../src/validation/password"
-);
+import { isValidPassword } from "../src/validation/password.js";
 
 test("Rejects short passwords", () => {
     const result = isValidPassword("abc");

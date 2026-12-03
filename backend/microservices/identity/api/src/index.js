@@ -1,9 +1,9 @@
 import express from 'express';
 const app = express();
 const port = 8090;
-import { isValidEmail } from './validation/email';
-import { isValidUsername } from "./validation/username";
-import { isValidId } from "./validation/id";
+import { isValidEmail } from './validation/email.js';
+import { isValidUsername } from "./validation/username.js";
+import { isValidId } from "./validation/id.js";
 import { pool } from './services/db.js';
 import { redis } from './services/redis.js';
 
@@ -105,6 +105,8 @@ app.delete("/users/:id", async (req, res) => {
     }
 });
 
+
+await redis.connect(),
 app.listen(port, () => {
     console.log("Server is running on port: " + port);
 });
